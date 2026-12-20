@@ -1,59 +1,59 @@
 # schema-simple
 
-![Exemple : le courant électrique dans une maison](docs/exemple-scene.png)
+![Example: electric current in a house](docs/exemple-scene.png)
 
-**Tu demandes une explication. Claude te rend une image qu'on comprend en quelques secondes.**
+**You ask for an explanation. Claude gives you back an image anyone gets in a few seconds.**
 
-Un skill Claude Code qui transforme une explication, un schéma, un avant/après ou une
-comparaison en **une seule image PNG**, simple et imagée.
+A Claude Code skill that turns an explanation, a diagram, a before/after or a
+comparison into **a single PNG image**, simple and visual.
 
 ---
 
-## Installer
+## Install
 
 ```
-brew install librsvg                                  # moteur de rendu PNG (une fois par machine)
+brew install librsvg                                  # PNG rendering engine (once per machine)
 /plugin marketplace add SchallLaurent/schema-simple
 /plugin install schema-simple@schema-simple
 ```
 
-Sans Homebrew : `pip install cairosvg` marche aussi.
+No Homebrew? `pip install cairosvg` works too.
 
-## Utiliser
+## Use
 
-Demande simplement : « explique-moi… », « fais un schéma de… », « avant / après de… »,
-« compare… ». Le skill se déclenche tout seul. Ou force-le : `/schema-simple:schema-simple <sujet>`.
+Just ask: "explain…", "make a diagram of…", "before / after of…",
+"compare…". The skill triggers on its own. Or force it: `/schema-simple:schema-simple <topic>`.
 
-Les images vont dans `docs/img/` du dépôt courant si elles le documentent, sinon dans
+Images go to `docs/img/` in the current repo if they document it, otherwise to
 `~/Documents/schemas/`.
 
 ---
 
-## Comment il simplifie
+## How it simplifies
 
-| Étape | Ce que fait Claude |
+| Step | What Claude does |
 |---|---|
-| **1. Couper** | une phrase à retenir (elle devient le titre), 4 blocs maximum, un seul point fort |
-| **2. Choisir la forme** | étapes, avant/après, comparaison, règles, ou scène illustrée |
-| **3. Rendre** | le script place texte, icônes et boîtes : rien ne se chevauche |
-| **4. Vérifier** | Claude regarde l'image et la refait si l'œil ne trouve pas l'essentiel |
+| **1. Cut** | one sentence to remember (it becomes the title), 4 blocks max, a single highlight |
+| **2. Pick the shape** | steps, before/after, comparison, rules, or illustrated scene |
+| **3. Render** | the script places text, icons and boxes: nothing overlaps |
+| **4. Check** | Claude looks at the image and redoes it if the eye can't find the key point |
 
-| Avant / après | Comparaison |
+| Before / after | Comparison |
 |---|---|
 | ![](docs/exemple-avant-apres.png) | ![](docs/exemple-comparaison.png) |
 
 ---
 
-## Les règles, et d'où elles viennent
+## The rules, and where they come from
 
-Conclusion d'abord · 4 blocs maximum · mot-clé en tête · un seul élément mis en avant ·
-images qui montrent l'objet réel, toujours avec un libellé · rien de décoratif.
+Conclusion first · 4 blocks max · keyword up front · only one highlighted element ·
+images that show the real object, always labeled · nothing decorative.
 
-Issues de la recherche : Nielsen Norman Group, Mayer, Cowan, plainlanguage.gov, C4, Diátaxis.
-Détail et sources : [references/principes.md](skills/schema-simple/references/principes.md).
+Drawn from research: Nielsen Norman Group, Mayer, Cowan, plainlanguage.gov, C4, Diátaxis.
+Details and sources: [references/principes.md](skills/schema-simple/references/principes.md) (in French).
 
-## Icônes
+## Icons
 
-[Tabler Icons](https://tabler.io/icons) (MIT), téléchargées à la première utilisation puis gardées
-en cache. Illustrations maison dans [`assets/`](skills/schema-simple/assets/) : Linky, tableau
-électrique, poteau et transformateur — Claude en ajoute quand un objet manque.
+[Tabler Icons](https://tabler.io/icons) (MIT), downloaded on first use then cached.
+Custom illustrations in [`assets/`](skills/schema-simple/assets/): Linky smart meter, electrical
+panel, utility pole and transformer — Claude adds more when an object is missing.
