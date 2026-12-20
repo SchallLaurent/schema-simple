@@ -4,7 +4,7 @@
   "owner": { "name": "SchallLaurent" },
   "metadata": {
     "description": "Rendre simple ce qui est compliqué, en une image.",
-    "version": "1.2.0"
+    "version": "1.2.1"
   },
   "plugins": [
     {
@@ -12,7 +12,7 @@
       "source": "./",
       "description": "Explications, schémas, avant/après et comparaisons en PNG simples et imagés.",
       "category": "productivity",
-      "version": "1.2.0"
+      "version": "1.2.1"
     }
   ]
 }

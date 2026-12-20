@@ -188,12 +188,13 @@ def layout_steps(spec, y):
                 arrow(x + w + 6, ay, x + w + gap - 6, ay, flow or MUTED, 6 if flow else 3)
         return y + h
     w = W - 2 * M
+    flow = spec.get("flow_color")
     for i, it in enumerate(items):
         t, b, h = item_metrics(it, w, True)
         item_box(M, y, w, h, it, t, b, i + 1)
         y += h
         if i < len(items) - 1:
-            arrow(W / 2, y + 6, W / 2, y + 38)
+            arrow(W / 2, y + 6, W / 2, y + 38, flow or MUTED, 6 if flow else 3)
             y += 44
     return y
 
