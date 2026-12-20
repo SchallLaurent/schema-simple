@@ -40,18 +40,19 @@ Images go to `docs/img/` in the current repo if they document it, otherwise to
 
 | Before / after | Before / after |
 |---|---|
-| ![](docs/exemple-avant-apres.png) | ![](docs/exemple-avant-apres-2.png) |
+| ![](docs/exemple-before-after-drip.png) | ![](docs/exemple-before-after-password.png) |
 
 | Comparison | Comparison |
 |---|---|
-| ![](docs/exemple-compare-train.png) | ![](docs/exemple-compare-cafe.png) |
+| ![](docs/exemple-compare-train-lights.png) | ![](docs/exemple-compare-cafe.png) |
 
 ---
 
 ## The rules, and where they come from
 
 Conclusion first · 4 blocks max · keyword up front · only one highlighted element ·
-images that show the real object, always labeled · nothing decorative.
+images that show the real object, always labeled · nothing decorative ·
+everyday color codes (Nutri-Score, energy label, traffic lights), never color alone.
 
 Drawn from research: Nielsen Norman Group, Mayer, Cowan, plainlanguage.gov, C4, Diátaxis.
 Details and sources: [references/principes.md](skills/schema-simple/references/principes.md) (in French).

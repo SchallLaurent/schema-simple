@@ -29,7 +29,7 @@ Réponds à ces 5 questions par écrit, en une ligne chacune, **avant** d'écrir
 |---|---|---|
 | Comment ça se déroule ? | `steps` (horizontal ≤ 4, sinon vertical) | un processus, un pipeline, une procédure |
 | Qu'est-ce qui a changé ? | `before_after` | une refonte, une migration, un correctif |
-| Lequel choisir ? | `compare` (+ `highlight_column` = le recommandé, `column_icons` = une icône par option) | deux outils, trois options |
+| Lequel choisir ? | `compare` (+ `highlight_column` = le recommandé, **ou** des feux `level` par case ; `column_icons` = une icône par option) | deux outils, trois options |
 | Quelles sont les règles / idées clés ? | `cards` | principes, conclusions d'une analyse, checklist |
 | Où sont les choses, par où ça passe ? (objet physique, lieu, réseau) | `scene` | le courant dans une maison, l'eau dans un circuit, un colis de l'entrepôt au client |
 
@@ -55,6 +55,10 @@ devine mal.
   autour des formes.
 - `compare` : `column_icons` met une icône devant le nom de chaque option dans l'en-tête
   (`""` pour la colonne des critères).
+- `compare`, **feux tricolores** : une case peut être `{"text": "environ 5 h", "level": "good | mid | bad"}`
+  → fond vert / jaune / rouge clair, texte coloré. À utiliser quand la comparaison porte sur des
+  niveaux (rapide/lent, cher/pas cher) ; c'est le format d'étiquette le mieux compris. Alors **pas**
+  de `highlight_column` (une seule emphase). Une ligne sans écart net reste sans `level`.
 - `steps` avec icônes : grande icône en tête de chaque étape ; `"flow_color"` colore les
   flèches (ex. `#f59e0b` pour de l'énergie, `#0ea5e9` pour de l'eau, `#16a34a` pour de l'argent).
 
@@ -127,9 +131,15 @@ qu'on te le demande.
 - **Imagé, jamais décoratif** : une icône ou une illustration montre l'objet réel dont on
   parle, et porte un libellé. Pas d'emoji, de dégradé, d'ombre, de logo, d'image d'ambiance.
   Chaque mot et chaque forme sert le message — sinon il sort.
-- **Une seule couleur d'emphase** : bleu = structure, ambre = le point fort, rouge/vert
-  réservés à avant/après ou bon/mauvais. Jamais la couleur seule pour porter un sens : le texte
-  le dit aussi.
+- **Les couleurs que le lecteur connaît déjà** (étiquettes du quotidien, voir `references/principes.md`) :
+  bleu = structure (perçu « compétent ») ; vert foncé = bien, rouge-orangé = mal, comme les deux
+  bouts du Nutri-Score et de l'étiquette énergie ; vert / jaune / rouge = bon / moyen / mauvais,
+  comme un feu ; ambre = le choix recommandé, comme l'étiquette jaune en magasin.
+- **Une seule emphase** : un seul `highlight`, ou des feux, jamais les deux. Une mise en avant ne
+  marche que si l'écart est net : options équivalentes → aucune mise en avant (une remise faible
+  en rouge fait baisser la confiance au lieu de la monter).
+- **Jamais la couleur seule** : le texte dit aussi le sens (libellé, valeur), comme la lettre du
+  Nutri-Score à côté de sa couleur.
 - **Un seul niveau de détail par image** : ne mélange pas vue d'ensemble et détails.
 - **Mots du lecteur** : la langue de l'utilisateur, tutoiement s'il tutoie, pas d'anglicisme
   évitable.

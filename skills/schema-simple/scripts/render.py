@@ -14,8 +14,11 @@ FONT = "Helvetica, Arial, sans-serif"
 INK, MUTED, LINE, BG = "#0f172a", "#475569", "#cbd5e1", "#f8fafc"
 ACCENT, ACCENT_BG = "#2563eb", "#eff6ff"
 HL, HL_BG = "#d97706", "#fffbeb"
-BAD, BAD_BG = "#b91c1c", "#fee2e2"
-GOOD, GOOD_BG = "#15803d", "#dcfce7"
+# bad/good: the two ends of everyday grade labels (Nutri-Score, EU energy label): dark green vs
+# red-orange, also the red/green pair colour-blind readers can still tell apart
+BAD, BAD_BG, BAD_LINE = "#b5301a", "#fde6de", "#f4a58f"
+GOOD, GOOD_BG, GOOD_LINE = "#027a3d", "#dcf3e6", "#7cc8a0"
+MID, MID_BG = "#a16207", "#fef6d8"
 
 out = []
 warnings = []
@@ -131,9 +134,9 @@ def item_box(x, y, w, h, it, t, b, num=None, tone=None, top_icon=False):
     hl = it.get("highlight")
     fill, stroke, sw = "#ffffff", LINE, 2
     if tone == "bad":
-        stroke = "#fca5a5"
+        stroke = BAD_LINE
     if tone == "good":
-        stroke = "#86efac"
+        stroke = GOOD_LINE
     if hl:
         fill, stroke, sw = HL_BG, HL, 3.5
     rect(x, y, w, h, fill, stroke, sw)
@@ -253,19 +256,28 @@ def layout_compare(spec, y):
     y += hh
     body = []
     for r in rows:
-        cells = [wrap(c, widths[i] - 44, 18, i == 0) for i, c in enumerate(r)]
+        cells = [wrap(c.get("text", "") if isinstance(c, dict) else c, widths[i] - 44, 18, i == 0)
+                 for i, c in enumerate(r)]
         h = max(len(c) for c in cells) * 18 * 1.35 + 34
-        body.append((cells, h))
-    total = sum(h for _, h in body)
+        body.append((cells, h, [c.get("level") if isinstance(c, dict) else None for c in r]))
+    total = sum(h for _, h, _ in body)
+    if hlc is not None and any(any(lv) for _, _, lv in body):
+        warnings.append("compare : feux (level) + highlight_column = deux emphases, garde-en une")
     rect(M, y, W - 2 * M, total, "#ffffff", LINE, 2, rx=0)
     if hlc is not None:
         rect(xs[hlc], y, widths[hlc], total, HL_BG, rx=0)
-    for k, (cells, h) in enumerate(body):
+    tones = {"good": (GOOD, GOOD_BG), "mid": (MID, MID_BG), "bad": (BAD, BAD_BG)}
+    for k, (cells, h, levels) in enumerate(body):
+        for i, lv in enumerate(levels):
+            if lv in tones:
+                rect(xs[i] + 1, y + 1, widths[i] - 2, h - 2, tones[lv][1], rx=0)
         if k:
             out.append(f'<line x1="{M}" y1="{y:.0f}" x2="{W - M}" y2="{y:.0f}" stroke="{LINE}" stroke-width="1.5"/>')
         for i, c in enumerate(cells):
             top = y + (h - len(c) * 18 * 1.35) / 2 + 18 * 0.95
-            lines(xs[i] + 22, top, c, 18, "bold" if i == 0 else "normal", INK if i == 0 else MUTED, lh=1.35)
+            lv = levels[i] if i < len(levels) else None
+            fill = INK if i == 0 else (tones[lv][0] if lv in tones else MUTED)
+            lines(xs[i] + 22, top, c, 18, "bold" if i == 0 or lv in tones else "normal", fill, lh=1.35)
         y += h
     if hlc is not None:  # one amber frame from header to last row
         rect(xs[hlc], y0, widths[hlc], y - y0, "none", HL, 3, rx=0)
