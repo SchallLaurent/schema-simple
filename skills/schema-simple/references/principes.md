@@ -1,0 +1,22 @@
+# Principes et sources (veille du 20/12/2026)
+
+| Principe | Ce que dit la source | Appliqué dans le skill |
+|---|---|---|
+| **Lecture en F** | Les lecteurs balaient le haut, puis la marge gauche ; ils ratent une grande partie du contenu quand rien ne guide l'œil. — [NN/g](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content-discovered/) | titre en haut = conclusion ; mot-clé en tête de chaque bloc |
+| **Pyramide inversée / BLUF** | Commencer par la conclusion et le but ; supprimer le remplissage ; environ moitié moins de mots. — [plainlanguage.gov](https://plainlanguage.gov/guidelines/), [Digital.gov](https://digital.gov/guides/plain-language/principles/organize), [BLUF](https://en.wikipedia.com/wiki/BLUF_(communication)), [Newcastle](https://www.ncl.ac.uk/design-system/ux/editorial/readability/) | titre-conclusion, bandeau `takeaway`, texte < 90 caractères |
+| **Simplifier l'expression, pas le fond** | Définir le jargon au lieu de le retirer. — [IEEE ProComm](https://procomm.ieee.org/communication-resources-for-engineers/other-topics/plain-language), [Digital.gov](https://digital.gov/2015/10/23/technical-writing-need-not-be-abstruse-use-plain-language-for-maximum-impact) | terme technique expliqué entre parenthèses |
+| **~4 éléments en mémoire de travail** | La capacité est d'environ 4 « chunks », pas 7 ; regrouper réduit la charge. — [Cowan 2001](https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/magical-number-4-in-shortterm-memory-a-reconsideration-of-mental-storage-capacity/44023F1147D4A1D44BDC0AD226838496) | 4 blocs (5 max), avertissement au-delà de 6 |
+| **Cohérence** | On apprend mieux quand le superflu est retiré (18 tests sur 19). — [Mayer](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf) | rien de décoratif |
+| **Signalement** | Des repères qui montrent l'organisation aident (26 sur 28). — Mayer | numéros d'étapes, flèches, libellés AVANT / APRÈS |
+| **Contiguïté spatiale** | Mots et graphique intégrés plutôt que séparés (9 sur 9). — Mayer | le texte est dans la boîte, pas dans une légende |
+| **Segmentation** | Découper un contenu complexe en morceaux. — Mayer | une image = un niveau de détail ; sinon deux images |
+| **Attributs pré-attentifs** | Couleur, taille, position guident l'œil ; surligner une chose en efface d'autres. Test : « où va l'œil ? ». — [Storytelling with Data](https://www.storytellingwithdata.com/blog/2011/10/google-example-preattentive-attributes), [Tableau](https://www.tableau.com/blog/where-are-your-eyes-drawn-45392) | un seul `highlight`, test des 5 secondes |
+| **Un diagramme, un niveau d'abstraction** | Chaque diagramme raconte une partie de l'histoire, à un seul niveau ; ne jamais mélanger les niveaux. — [C4 FAQ](https://c4model.com/faq) | règle « un seul niveau de détail » |
+| **Mots + images > mots seuls** | Effet médian d = 1,35 (Mayer), plus fort chez les novices ; les images décoratives ou « séduisantes » n'aident pas et peuvent nuire. — [Mayer](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf), [eLearning Industry](https://elearningindustry.com/when-graphics-lower-learning) | icône représentative sur chaque bloc, layout `scene` |
+| **Icône + libellé toujours** | Les icônes n'ont pas de sens standard : libellé visible requis. Avec libellé 88 % de bonnes prédictions, sans 60 %. — [NN/g](https://www.nngroup.com/articles/icon-usability/), [UserTesting](https://www.usertesting.com/blog/user-friendly-ui-icons/) | chaque icône et objet de scène porte un `label` |
+| **Le bon type de doc pour le besoin** | Tutoriel, guide pratique, référence, explication : quatre besoins différents, à ne pas mélanger. — [Diátaxis](https://diataxis.fr/) | le choix du layout part de la question du lecteur |
+| **README = page d'accueil** | Premier écran : quoi et pourquoi ; démarrage ≤ 3 commandes ; le détail ailleurs. — [Blackwell](https://blackwell-systems.github.io/blog/posts/readme-as-landing-page), [Hack Club](https://stardance.hackclub.com/guides/great_readme) | même logique pour toute doc : l'image d'abord, le détail en lien |
+
+Fiabilité : NN/g, Mayer, Cowan, plainlanguage.gov et C4 reposent sur des études ou des
+référentiels officiels. Les guides README et les blogs de dataviz sont des avis de praticiens
+convergents.

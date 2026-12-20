@@ -1,0 +1,167 @@
+{
+ "title": "Le courant passe 4 étapes avant ta prise, chacune avec sa protection",
+ "subtitle": "Maison en France, du poteau dans la rue jusqu'à la lampe du salon.",
+ "layout": "scene",
+ "scene": {
+  "height": 515,
+  "ground": 490,
+  "zones": [
+   {
+    "type": "house",
+    "x": 360,
+    "y": 20,
+    "w": 1090,
+    "h": 470,
+    "roof": 160,
+    "label": "Ta maison"
+   }
+  ],
+  "flows": [
+   {
+    "color": "#f59e0b",
+    "points": [
+     [
+      150,
+      330
+     ],
+     [
+      300,
+      230
+     ],
+     [
+      470,
+      230
+     ],
+     [
+      470,
+      350
+     ]
+    ]
+   },
+   {
+    "color": "#f59e0b",
+    "points": [
+     [
+      470,
+      350
+     ],
+     [
+      740,
+      350
+     ]
+    ]
+   },
+   {
+    "color": "#f59e0b",
+    "points": [
+     [
+      740,
+      350
+     ],
+     [
+      880,
+      350
+     ],
+     [
+      880,
+      250
+     ],
+     [
+      1330,
+      250
+     ]
+    ]
+   },
+   {
+    "color": "#f59e0b",
+    "points": [
+     [
+      880,
+      350
+     ],
+     [
+      880,
+      400
+     ],
+     [
+      1160,
+      400
+     ]
+    ]
+   }
+  ],
+  "objects": [
+   {
+    "icon": "poteau-transformateur",
+    "x": 130,
+    "y": 350,
+    "size": 240,
+    "num": 1,
+    "label": "Transformateur",
+    "backdrop": false
+   },
+   {
+    "icon": "linky",
+    "x": 470,
+    "y": 350,
+    "size": 120,
+    "num": 2,
+    "label": "Compteur Linky"
+   },
+   {
+    "icon": "tableau-electrique",
+    "x": 740,
+    "y": 350,
+    "size": 140,
+    "num": 3,
+    "label": "Tableau électrique",
+    "highlight": true
+   },
+   {
+    "icon": "bulb",
+    "x": 1010,
+    "y": 250,
+    "size": 70,
+    "num": 4,
+    "label": "Lumières"
+   },
+   {
+    "icon": "fridge",
+    "x": 1330,
+    "y": 250,
+    "size": 70,
+    "num": 4,
+    "label": "Électroménager"
+   },
+   {
+    "icon": "plug",
+    "x": 1160,
+    "y": 400,
+    "size": 70,
+    "num": 4,
+    "label": "Prises"
+   }
+  ]
+ },
+ "items": [
+  {
+   "title": "Réseau",
+   "text": "20 000 V baissés à 230 V dans la rue"
+  },
+  {
+   "title": "Compteur",
+   "text": "mesure, et coupe tout au-delà de ton abonnement"
+  },
+  {
+   "title": "Tableau",
+   "text": "le différentiel 30 mA coupe si le courant passe par toi",
+   "highlight": true
+  },
+  {
+   "title": "Circuits",
+   "text": "un disjoncteur par circuit protège les câbles"
+  }
+ ],
+ "takeaway": "Le disjoncteur protège les câbles. Le différentiel 30 mA te protège, toi : teste-le une fois par mois.",
+ "footer": "Simplifié : la terre, le parafoudre et le triphasé ne sont pas montrés."
+}
