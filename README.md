@@ -44,7 +44,7 @@ Images go to `docs/img/` in the current repo if they document it, otherwise to
 
 | Comparison | Comparison |
 |---|---|
-| ![](docs/exemple-comparaison-train.png) | ![](docs/exemple-comparaison-cafe.png) |
+| ![](docs/exemple-compare-train.png) | ![](docs/exemple-compare-cafe.png) |
 
 ---
 

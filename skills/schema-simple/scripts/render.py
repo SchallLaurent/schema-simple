@@ -237,9 +237,12 @@ def layout_compare(spec, y):
     # header, optional icon per column in the same tinted bubble as item boxes
     icons = spec.get("column_icons") or []
     hh = 100 if any(icons) else 64
-    rect(M, y, W - 2 * M, hh, INK, rx=12)
+    y0 = y
+    rect(M, y, W - 2 * M, hh, "#ffffff", LINE, 2, rx=0)
+    if hlc is not None:
+        rect(xs[hlc], y, widths[hlc], hh, HL_BG, rx=0)
     for i, cname in enumerate(cols):
-        col = "#fcd34d" if hlc == i else "#ffffff"
+        col = HL if hlc == i else INK
         tx = xs[i] + 22
         if i < len(icons) and icons[i]:
             ic, tint = (HL, "#fef3c7") if hlc == i else (ACCENT, "#dbeafe")
@@ -256,7 +259,7 @@ def layout_compare(spec, y):
     total = sum(h for _, h in body)
     rect(M, y, W - 2 * M, total, "#ffffff", LINE, 2, rx=0)
     if hlc is not None:
-        rect(xs[hlc], y, widths[hlc], total, HL_BG, HL, 3, rx=0)
+        rect(xs[hlc], y, widths[hlc], total, HL_BG, rx=0)
     for k, (cells, h) in enumerate(body):
         if k:
             out.append(f'<line x1="{M}" y1="{y:.0f}" x2="{W - M}" y2="{y:.0f}" stroke="{LINE}" stroke-width="1.5"/>')
@@ -264,6 +267,8 @@ def layout_compare(spec, y):
             top = y + (h - len(c) * 18 * 1.35) / 2 + 18 * 0.95
             lines(xs[i] + 22, top, c, 18, "bold" if i == 0 else "normal", INK if i == 0 else MUTED, lh=1.35)
         y += h
+    if hlc is not None:  # one amber frame from header to last row
+        rect(xs[hlc], y0, widths[hlc], y - y0, "none", HL, 3, rx=0)
     return y
 
 
