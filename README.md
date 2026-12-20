@@ -42,9 +42,9 @@ Images go to `docs/img/` in the current repo if they document it, otherwise to
 |---|---|
 | ![](docs/exemple-avant-apres.png) | ![](docs/exemple-avant-apres-2.png) |
 
-**Comparison**
-
-![](docs/exemple-comparaison.png)
+| Comparison | Comparison |
+|---|---|
+| ![](docs/exemple-comparaison.png) | ![](docs/exemple-comparaison-2.png) |
 
 ---
 
