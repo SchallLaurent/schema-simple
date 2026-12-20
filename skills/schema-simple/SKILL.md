@@ -30,7 +30,7 @@ Réponds à ces 5 questions par écrit, en une ligne chacune, **avant** d'écrir
 | Comment ça se déroule ? | `steps` (horizontal ≤ 4, sinon vertical) | un processus, un pipeline, une procédure |
 | Qu'est-ce qui a changé ? | `before_after` | une refonte, une migration, un correctif |
 | Lequel choisir ? | `compare` (+ `highlight_column` = le recommandé, **ou** des feux `level` par case ; `column_icons` = une icône par option) | deux outils, trois options |
-| Quelles sont les règles / idées clés ? | `cards` | principes, conclusions d'une analyse, checklist |
+| Quelles sont les règles / idées clés ? | `cards` (grille sans numéros : idées sans ordre) | principes, conclusions d'une analyse, checklist |
 | Où sont les choses, par où ça passe ? (objet physique, lieu, réseau) | `scene` | le courant dans une maison, l'eau dans un circuit, un colis de l'entrepôt au client |
 
 **Imagé par défaut.** Un texte accompagné d'images se comprend nettement mieux que le texte seul, à condition

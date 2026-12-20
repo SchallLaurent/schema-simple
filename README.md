@@ -42,6 +42,10 @@ Images go to `docs/img/` in the current repo if they document it, otherwise to
 |---|---|
 | ![](docs/exemple-steps-bike.png) | ![](docs/exemple-steps-bottle.png) |
 
+| Cards | Cards |
+|---|---|
+| ![](docs/exemple-cards-sleep.png) | ![](docs/exemple-cards-phishing.png) |
+
 | Before / after | Before / after |
 |---|---|
 | ![](docs/exemple-before-after-drip.png) | ![](docs/exemple-before-after-password.png) |

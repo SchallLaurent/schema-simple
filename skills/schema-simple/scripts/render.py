@@ -200,12 +200,20 @@ def layout_steps(spec, y):
 
 
 def layout_cards(spec, y):
-    w = W - 2 * M
-    for i, it in enumerate(spec["items"]):
-        t, b, h = item_metrics(it, w, True)
-        item_box(M, y, w, h, it, t, b, i + 1)
-        y += h + 16
-    return y - 16
+    """Unordered ideas: grid (2 per row, 3 for 3/5/6 items), big icon on top, no numbers."""
+    items, gap = spec["items"], 24
+    n = len(items)
+    cols = 1 if n == 1 else 3 if n in (3, 5, 6) else 2
+    w = (W - 2 * M - gap * (cols - 1)) / cols
+    top = any(it.get("icon") for it in items)
+    for r in range(0, n, cols):
+        row = items[r:r + cols]
+        ms = [item_metrics(it, w, False, top) for it in row]
+        h = max(m[2] for m in ms)
+        for i, (it, (t, b, _)) in enumerate(zip(row, ms)):
+            item_box(M + i * (w + gap), y, w, h, it, t, b, top_icon=top)
+        y += h + gap
+    return y - gap
 
 
 def layout_before_after(spec, y):
