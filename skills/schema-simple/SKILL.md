@@ -29,7 +29,7 @@ Réponds à ces 5 questions par écrit, en une ligne chacune, **avant** d'écrir
 |---|---|---|
 | Comment ça se déroule ? | `steps` (horizontal ≤ 4, sinon vertical) | un processus, un pipeline, une procédure |
 | Qu'est-ce qui a changé ? | `before_after` | une refonte, une migration, un correctif |
-| Lequel choisir ? | `compare` (+ `highlight_column` = le recommandé) | deux outils, trois options |
+| Lequel choisir ? | `compare` (+ `highlight_column` = le recommandé, `column_icons` = une icône par option) | deux outils, trois options |
 | Quelles sont les règles / idées clés ? | `cards` | principes, conclusions d'une analyse, checklist |
 | Où sont les choses, par où ça passe ? (objet physique, lieu, réseau) | `scene` | le courant dans une maison, l'eau dans un circuit, un colis de l'entrepôt au client |
 
@@ -50,6 +50,11 @@ devine mal.
   marque d'objet du quotidien) → **dessine-le** en SVG plat, `viewBox="0 0 100 100"`, 3-4
   couleurs, formes simples, sans texte sauf s'il identifie l'objet (« Linky »), puis
   enregistre-le dans `assets/` pour la prochaine fois.
+  Pour une icône au trait (même style et même couleur que Tabler, ex. `grain-cafe`,
+  `capsule-cafe`) : `viewBox="0 0 24 24"`, un `<g fill="none" stroke="currentColor" stroke-width="1.8">`
+  autour des formes.
+- `compare` : `column_icons` met une icône devant le nom de chaque option dans l'en-tête
+  (`""` pour la colonne des critères).
 - `steps` avec icônes : grande icône en tête de chaque étape ; `"flow_color"` colore les
   flèches (ex. `#f59e0b` pour de l'énergie, `#0ea5e9` pour de l'eau, `#16a34a` pour de l'argent).
 
@@ -93,6 +98,7 @@ avec les **mêmes règles** (§ 4 : couleurs, tailles, marges), puis convertis-l
   "before": { "label": "AVANT", "items": [ ... ], "verdict": "conséquence en une phrase" },
   "after":  { "label": "APRÈS", "items": [ ... ], "verdict": "..." },
   "columns": ["", "Option A", "Option B"], "rows": [["Critère", "valeur", "valeur"]], "highlight_column": 1,
+  "column_icons": ["", "train", "plane"],
   "takeaway": "optionnel : ce qu'il faut faire ou retenir, bandeau du bas",
   "footer": "optionnel : sources, en petit"
 }

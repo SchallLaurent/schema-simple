@@ -94,7 +94,7 @@ def load_icon(ref):
 def icon(ref, cx, cy, size, color):
     vb, inner, tabler = load_icon(ref)
     style = (f' fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" '
-             f'stroke-linejoin="round"') if tabler else ""
+             f'stroke-linejoin="round"') if tabler else f' color="{color}"'  # assets may use currentColor
     out.append(f'<svg x="{cx - size / 2:.0f}" y="{cy - size / 2:.0f}" width="{size}" height="{size}" '
                f'viewBox="{vb}"{style}>{inner}</svg>')
 
@@ -234,12 +234,19 @@ def layout_compare(spec, y):
     other = (W - 2 * M - first) / (n - 1)
     widths = [first] + [other] * (n - 1)
     xs = [M + sum(widths[:i]) for i in range(n)]
-    # header
-    hh = 64
+    # header, optional icon per column in the same tinted bubble as item boxes
+    icons = spec.get("column_icons") or []
+    hh = 100 if any(icons) else 64
     rect(M, y, W - 2 * M, hh, INK, rx=12)
     for i, cname in enumerate(cols):
         col = "#fcd34d" if hlc == i else "#ffffff"
-        text(xs[i] + 22, y + 40, cname, 20, "bold", col)
+        tx = xs[i] + 22
+        if i < len(icons) and icons[i]:
+            ic, tint = (HL, "#fef3c7") if hlc == i else (ACCENT, "#dbeafe")
+            out.append(f'<circle cx="{tx + 34:.0f}" cy="{y + hh / 2:.0f}" r="34" fill="{tint}"/>')
+            icon(icons[i], tx + 34, y + hh / 2, 40, ic)
+            tx += 84
+        text(tx, y + hh / 2 + 7, cname, 20, "bold", col)
     y += hh
     body = []
     for r in rows:
