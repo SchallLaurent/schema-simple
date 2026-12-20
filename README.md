@@ -38,9 +38,13 @@ Images go to `docs/img/` in the current repo if they document it, otherwise to
 | **3. Render** | the script places text, icons and boxes: nothing overlaps |
 | **4. Check** | Claude looks at the image and redoes it if the eye can't find the key point |
 
-| Before / after | Comparison |
+| Before / after | Before / after |
 |---|---|
-| ![](docs/exemple-avant-apres.png) | ![](docs/exemple-comparaison.png) |
+| ![](docs/exemple-avant-apres.png) | ![](docs/exemple-avant-apres-2.png) |
+
+**Comparison**
+
+![](docs/exemple-comparaison.png)
 
 ---
 
