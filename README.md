@@ -46,6 +46,10 @@ Images go to `docs/img/` in the current repo if they document it, otherwise to
 |---|---|
 | ![](docs/exemple-compare-train-lights.png) | ![](docs/exemple-compare-cafe.png) |
 
+| Scene | Scene |
+|---|---|
+| ![](docs/exemple-scene-web.png) | ![](docs/exemple-scene-parcel.png) |
+
 ---
 
 ## The rules, and where they come from
